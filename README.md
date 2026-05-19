@@ -2,6 +2,14 @@
 
 - created react app
 - insatll tailwind
+- routing
+- header
+- login , signup form
+- form validations 
+- useRef hook
+- firebase setup
+- deployed app to production
+- create signup user account
 
 # features
  - login & sign up page
