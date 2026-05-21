@@ -3,9 +3,9 @@ import Header from './Header';
 import checkValidData from '../utils/validation.js'
 import { auth } from '../utils/firebase.js'
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addUser } from '../utils/userSlice.js';
+import { MOVIES_POSTER, USER_ICON } from '../utils/constant.js';
 
 const Login = () => {
   const [isSignIn, setIsSignIn] = useState(true);
@@ -13,7 +13,6 @@ const Login = () => {
   const name = useRef(null)
   const password = useRef(null)
   const [errorMessage, setErrorMessage] = useState(null)
-  const navigate = useNavigate();
   const dispatch = useDispatch();
   const toggleSignPage = () => {
     setIsSignIn(!isSignIn);
@@ -30,11 +29,10 @@ const Login = () => {
         .then((userCredential) => {
           const user = userCredential.user;
           updateProfile(user, {
-          displayName: UserName, photoURL: "https://media.licdn.com/dms/image/v2/D4D35AQF_QEcW-rxtGA/profile-framedphoto-shrink_800_800/B4DZgtJ10MHwAg-/0/1753104211624?e=1779717600&v=beta&t=PVzPYwlSsd20d_TVU2x2OD6NSes6n2kuKzx-e_sLBAM"
+          displayName: UserName, photoURL: USER_ICON
           }).then(() => {
             const {uid, email, displayName, photoURL} = auth.currentUser;
             dispatch(addUser({uid, email, displayName, photoURL}));
-            navigate('/browse')
           }).catch((error) => {
             setErrorMessage(error.message)
           });
@@ -48,8 +46,6 @@ const Login = () => {
       signInWithEmailAndPassword(auth, UserEmail, UserPassword)
         .then((userCredential) => {
           const user = userCredential.user;
-          console.log(user)
-          navigate('/browse')
         })
         .catch((error) => {
           const errorCode = error.code;
@@ -63,7 +59,7 @@ const Login = () => {
       <div className="absolute">
         <Header />
         <img
-          src="https://assets.nflxext.com/ffe/siteui/vlv3/435e8bb8-7f1b-49cb-8da8-bff997124294/web/IN-en-20260511-TRIFECTA-perspective_ec39852e-0b48-4e8a-b415-dd8376cd83ce_large.jpg"
+          src={MOVIES_POSTER}
           alt="logo"
         />
       </div>

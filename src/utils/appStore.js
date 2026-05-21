@@ -1,9 +1,11 @@
-import { configureStore } from "@reduxjs/toolkit";
-import useReducer  from './userSlice';
+import { configureStore } from '@reduxjs/toolkit';
+import useReducer from './userSlice';
+import moviesSlice from './movieSlice';
 
 const appStore = configureStore({
-    reducer: {
-        user: useReducer,
-    }
+  reducer: {
+    user: useReducer,
+    movies: moviesSlice,
+  },
 });
 export default appStore;
