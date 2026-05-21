@@ -1,21 +1,70 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Header from './Header';
+import checkValidData from '../utils/validation.js'
+import { auth } from '../utils/firebase.js'
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { useDispatch } from 'react-redux';
+import { addUser } from '../utils/userSlice.js';
+import { MOVIES_POSTER, USER_ICON } from '../utils/constant.js';
 
 const Login = () => {
   const [isSignIn, setIsSignIn] = useState(true);
+  const email = useRef(null)
+  const name = useRef(null)
+  const password = useRef(null)
+  const [errorMessage, setErrorMessage] = useState(null)
+  const dispatch = useDispatch();
   const toggleSignPage = () => {
     setIsSignIn(!isSignIn);
   };
+  const handleButtonClick = () => {
+    const UserEmail = email.current.value
+    const UserPassword = password.current.value
+    const UserName = name.current?.value
+    const message = checkValidData(UserEmail, UserPassword, UserName, !isSignIn)
+    setErrorMessage(message)
+    if (message) return;
+    if (!isSignIn) {
+      createUserWithEmailAndPassword(auth, UserEmail, UserPassword)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          updateProfile(user, {
+          displayName: UserName, photoURL: USER_ICON
+          }).then(() => {
+            const {uid, email, displayName, photoURL} = auth.currentUser;
+            dispatch(addUser({uid, email, displayName, photoURL}));
+          }).catch((error) => {
+            setErrorMessage(error.message)
+          });
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          setErrorMessage(errorCode + "--" + errorMessage)
+        });
+    } else {
+      signInWithEmailAndPassword(auth, UserEmail, UserPassword)
+        .then((userCredential) => {
+          const user = userCredential.user;
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          setErrorMessage(errorCode + "--" + errorMessage)
+        });
+    }
+  }
   return (
     <div>
       <div className="absolute">
         <Header />
         <img
-          src="https://assets.nflxext.com/ffe/siteui/vlv3/435e8bb8-7f1b-49cb-8da8-bff997124294/web/IN-en-20260511-TRIFECTA-perspective_ec39852e-0b48-4e8a-b415-dd8376cd83ce_large.jpg"
+          src={MOVIES_POSTER}
           alt="logo"
         />
       </div>
       <form
+        onSubmit={(e) => { e.preventDefault() }}
         action=""
         className="absolute bg-black p-12 w-3/12 my-36 mx-auto right-0 left-0 text-white bg-opacity-80"
       >
@@ -24,6 +73,7 @@ const Login = () => {
         </h1>
         {!isSignIn && <input
           type="text"
+          ref={name}
           placeholder="Full Name"
           className="p-4 my-4 w-full bg-gray-800 rounded-sm h-12"
           name=""
@@ -31,6 +81,7 @@ const Login = () => {
         />}
         <input
           type="text"
+          ref={email}
           placeholder="Email Address"
           className="p-4 my-4 w-full bg-gray-800 rounded-sm h-12"
           name=""
@@ -38,14 +89,17 @@ const Login = () => {
         />
         <input
           type="password"
+          ref={password}
           placeholder="Password"
           className="p-4 my-4 w-full bg-gray-800 rounded-sm h-12"
           name=""
           id=""
         />
+        <p className='text-red-700 font-bold text-lg py-3'>{errorMessage}</p>
         <button
           className="p-4 my-6 w-full bg-red-700 rounded-md "
           type="submit"
+          onClick={handleButtonClick}
         >
           {isSignIn ? 'Sign In' : 'Sign Up'}
         </button>

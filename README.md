@@ -1,7 +1,24 @@
 # netflix-gpt
-
+-imdb user name: UserName12739783
 - created react app
 - insatll tailwind
+- routing
+- header
+- login , signup form
+- form validations 
+- useRef hook
+- firebase setup
+- deployed app to production
+- create signup user account
+- implement signin user api
+- created redux store with slice
+- implement sign out
+- update profile
+- BugFix: Sign up user displayName and profile picture update
+- BugFix: Redirect user if the user is not loggedin redirect it to (/login) Page and Vice Versa
+- we unsubscribed to the anAuthStateChange callback    
+- Added hardcoded string url in the constant.js
+- registered for tmdb website and get access token for get data from API's
 
 # features
  - login & sign up page
