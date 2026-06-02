@@ -19,6 +19,14 @@
 - we unsubscribed to the anAuthStateChange callback    
 - Added hardcoded string url in the constant.js
 - registered for tmdb website and get access token for get data from API's
+- get data from tmdb now playing moives list API
+- created custom hook for nowPlayingMovies and update store with movie data
+- create movie slice
+- planning for main and secodary container
+- Fetch data for trailer video
+- upldate the store with trailer video data
+- embedded the youtube video and make it autoplay and mute
+- make main container look awesome by using tailwind css- 
 
 # features
  - login & sign up page
@@ -32,5 +40,6 @@
         - play button
         - MovieSuggestion
             - movie list * N
+                - cards * N
  - Netflix search bar
     - movie suggestions

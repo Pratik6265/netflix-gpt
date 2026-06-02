@@ -5,7 +5,6 @@ const userSlice = createSlice({
     initialState: null,
     reducers: {
         addUser: (user, action) => {
-            console.log("User added")
             return action.payload
         },
         removeUser: (user, action) => {
