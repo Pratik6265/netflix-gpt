@@ -5,7 +5,7 @@ import moviesSlice from './movieSlice';
 const appStore = configureStore({
   reducer: {
     user: useReducer,
-    movies: moviesSlice,
+    movies: moviesSlice.reducer,
   },
 });
 export default appStore;
