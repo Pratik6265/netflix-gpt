@@ -29,10 +29,10 @@ const Login = () => {
         .then((userCredential) => {
           const user = userCredential.user;
           updateProfile(user, {
-          displayName: UserName, photoURL: USER_ICON
+            displayName: UserName, photoURL: USER_ICON
           }).then(() => {
-            const {uid, email, displayName, photoURL} = auth.currentUser;
-            dispatch(addUser({uid, email, displayName, photoURL}));
+            const { uid, email, displayName, photoURL } = auth.currentUser;
+            dispatch(addUser({ uid, email, displayName, photoURL }));
           }).catch((error) => {
             setErrorMessage(error.message)
           });

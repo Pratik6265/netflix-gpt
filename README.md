@@ -26,7 +26,10 @@
 - Fetch data for trailer video
 - upldate the store with trailer video data
 - embedded the youtube video and make it autoplay and mute
-- make main container look awesome by using tailwind css- 
+- make main container look awesome by using tailwind css
+- added gpt search bar and search page
+- added multi language feature in our app
+- integrate gpt API's
 
 # features
  - login & sign up page
